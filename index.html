@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Boda Especial - Gana 20€</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 { color: #000; font-size: 1.6rem; margin: 10px; }
+        h2 { color: #333; font-size: 1.1rem; margin-bottom: 20px; font-weight: normal; }
+
+        .cat-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Efecto Sticker para las fotos */
+        .cat-sticker {
+            width: 140px; 
+            height: 140px;
+            object-fit: contain;
+            /* Borde blanco grueso para que parezca pegatina */
+            filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(5px 5px 10px rgba(0,0,0,0.3));
+            border: 5px solid white;
+            border-radius: 15px;
+            background-color: white;
+        }
+
+        .btn-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: 2px solid black;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            touch-action: manipulation;
+        }
+
+        #btn-skadi {
+            background-color: white;
+            color: black;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-110%);
+            z-index: 10;
+        }
+
+        #btn-fito {
+            background-color: black;
+            color: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(10%);
+        }
+
+        /* Ventana de error */
+        #mensaje-error {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 4px solid black;
+            padding: 30px 20px;
+            z-index: 100;
+            width: 85%;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            border-radius: 20px;
+        }
+
+        #mensaje-error button {
+            background: #ff4757;
+            color: white;
+            border: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💰 ¡Gana 20 euros al instante!</h1>
+    <h2>¿Cuál de los gatos es el más maligno?</h2>
+
+    <div class="cat-container">
+        <img src="skadi.png" alt="Skadi" class="cat-sticker">
+        <img src="fito.png" alt="Fito" class="cat-sticker">
+    </div>
+
+    <div class="btn-container">
+        <button id="btn-skadi">Skadi</button>
+        <button id="btn-fito" onclick="mostrarError()">Fito</button>
+    </div>
+
+    <div id="mensaje-error">
+        <p style="font-size: 1.5rem;">❌ <strong>¡INCORRECTO!</strong></p>
+        <p>Parece que ya vas algo borracho... <br><br>Sigue intentándolo después de <b>dos chupitos</b>. 🥃🥃</p>
+        <button onclick="cerrarError()">VOLVER A INTENTAR</button>
+    </div>
+
+    <script>
+        const btnSkadi = document.getElementById('btn-skadi');
+        
+        const moverBoton = () => {
+            // Calculamos posiciones aleatorias evitando que se salga de la pantalla
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btnSkadi.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - btnSkadi.offsetHeight - padding);
+            
+            btnSkadi.style.position = 'fixed';
+            btnSkadi.style.left = x + 'px';
+            btnSkadi.style.top = y + 'px';
+            btnSkadi.style.transform = 'none';
+        };
+
+        // Eventos para que se escape
+        btnSkadi.addEventListener('mouseover', moverBoton);
+        btnSkadi.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que el clic se registre en móvil
+            moverBoton();
+        });
+
+        function mostrarError() {
+            document.getElementById('mensaje-error').style.display = 'block';
+        }
+
+        function cerrarError() {
+            document.getElementById('mensaje-error').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
